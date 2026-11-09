@@ -10,3 +10,7 @@ Currently install-from-source only (`package.json` is `private`). To publish `@l
 - drop `"private": true` and add `"publishConfig": { "access": "public" }`
 - add a publish workflow on `main` that runs check/build/test first and skips versions already on npm
 - update the readme install section to `npm install -g @latentbyte/dokploy-agent`
+
+## Scoped agent key (not a priority)
+
+Give agents a Dokploy `member` key limited to their projects and services, so the server enforces the perimeter instead of only the client-side policy. Plan and API steps: [docs/plans/scoped-agent-member.md](docs/plans/scoped-agent-member.md).
