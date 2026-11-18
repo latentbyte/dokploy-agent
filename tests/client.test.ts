@@ -339,7 +339,7 @@ describe("readAgentDeployPolicyConfig", () => {
 
 		expect(readAgentDeployPolicyConfig().approval).toEqual({
 			enabled: true,
-			timeoutSeconds: 90,
+			timeoutSeconds: 1200,
 		});
 	});
 
@@ -363,7 +363,7 @@ describe("readAgentDeployPolicyConfig", () => {
 		writePolicyConfig({ ...basePolicy, approval: { enabled: "no" } });
 		expect(() => readAgentDeployPolicyConfig()).toThrow("must be a boolean");
 		writePolicyConfig({ ...basePolicy, approval: { timeoutSeconds: 1 } });
-		expect(() => readAgentDeployPolicyConfig()).toThrow("from 5 to 600");
+		expect(() => readAgentDeployPolicyConfig()).toThrow("from 5 to 3600");
 		writePolicyConfig({ ...basePolicy, approval: true });
 		expect(() => readAgentDeployPolicyConfig()).toThrow("must be an object");
 	});

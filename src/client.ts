@@ -68,7 +68,9 @@ export interface AgentApprovalConfig {
 	timeoutSeconds: number;
 }
 
-export const DEFAULT_APPROVAL_TIMEOUT_SECONDS = 90;
+// long enough for the user to come back to the screen; callers must allow
+// this long (run the command in the background or with a long tool timeout)
+export const DEFAULT_APPROVAL_TIMEOUT_SECONDS = 1200;
 
 export interface AuthConfig {
 	token: string;
@@ -446,10 +448,10 @@ function parseApprovalConfig(value: unknown): AgentApprovalConfig {
 		(typeof timeoutSeconds !== "number" ||
 			!Number.isInteger(timeoutSeconds) ||
 			timeoutSeconds < 5 ||
-			timeoutSeconds > 600)
+			timeoutSeconds > 3600)
 	) {
 		throw new Error(
-			"agentDeployPolicy.approval.timeoutSeconds must be an integer from 5 to 600.",
+			"agentDeployPolicy.approval.timeoutSeconds must be an integer from 5 to 3600.",
 		);
 	}
 	return {
