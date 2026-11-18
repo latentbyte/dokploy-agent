@@ -446,10 +446,10 @@ function parseApprovalConfig(value: unknown): AgentApprovalConfig {
 		(typeof timeoutSeconds !== "number" ||
 			!Number.isInteger(timeoutSeconds) ||
 			timeoutSeconds < 5 ||
-			timeoutSeconds > 600)
+			timeoutSeconds > 3600)
 	) {
 		throw new Error(
-			"agentDeployPolicy.approval.timeoutSeconds must be an integer from 5 to 600.",
+			"agentDeployPolicy.approval.timeoutSeconds must be an integer from 5 to 3600.",
 		);
 	}
 	return {

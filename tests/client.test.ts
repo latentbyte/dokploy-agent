@@ -346,14 +346,14 @@ describe("readAgentDeployPolicyConfig", () => {
 	it("should read approval opt-out and timeout", async () => {
 		writePolicyConfig({
 			...basePolicy,
-			approval: { enabled: false, timeoutSeconds: 30 },
+			approval: { enabled: false, timeoutSeconds: 1200 },
 		});
 
 		const { readAgentDeployPolicyConfig } = await import("../src/client.js");
 
 		expect(readAgentDeployPolicyConfig().approval).toEqual({
 			enabled: false,
-			timeoutSeconds: 30,
+			timeoutSeconds: 1200,
 		});
 	});
 
@@ -363,7 +363,9 @@ describe("readAgentDeployPolicyConfig", () => {
 		writePolicyConfig({ ...basePolicy, approval: { enabled: "no" } });
 		expect(() => readAgentDeployPolicyConfig()).toThrow("must be a boolean");
 		writePolicyConfig({ ...basePolicy, approval: { timeoutSeconds: 1 } });
-		expect(() => readAgentDeployPolicyConfig()).toThrow("from 5 to 600");
+		expect(() => readAgentDeployPolicyConfig()).toThrow("from 5 to 3600");
+		writePolicyConfig({ ...basePolicy, approval: { timeoutSeconds: 3601 } });
+		expect(() => readAgentDeployPolicyConfig()).toThrow("from 5 to 3600");
 		writePolicyConfig({ ...basePolicy, approval: true });
 		expect(() => readAgentDeployPolicyConfig()).toThrow("must be an object");
 	});
