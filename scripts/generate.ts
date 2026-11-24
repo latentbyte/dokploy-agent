@@ -679,6 +679,13 @@ function generateCommandCode(cmd: CommandInfo, groupVar: string): string {
 				? `\n\t\t\tconst approval = takeApprovalInput(opts);\n\t\t\tawait guardAgentSafePost("${cmd.endpoint}", opts, approval);`
 				: `\n\t\t\tawait guardAgentSafePost("${cmd.endpoint}", opts);`
 			: "";
+	// service creates only: Dokploy suffixes these, schedule/backup appNames are used raw
+	const appNameDefault =
+		["application", "compose", ...AGENT_DATABASE_KINDS].some(
+			(kind) => cmd.endpoint === `${kind}.create`,
+		) && cmd.options.some((opt) => opt.name === "appName")
+			? "\n\t\t\tdefaultAppName(opts);"
+			: "";
 	const recordFill = cmd.recordLookup
 		? `\n\t\t\tawait fillFromCurrentRecord(${JSON.stringify(cmd.recordLookup)}, opts);`
 		: "";
@@ -705,7 +712,7 @@ function generateCommandCode(cmd: CommandInfo, groupVar: string): string {
 		.action(async (opts: Record<string, any>) => {
 			const jsonOutput = opts.json; delete opts.json;
 ${logOptionsLine}
-${coercions}${agentPostGuard}${recordFill}
+${coercions}${appNameDefault}${agentPostGuard}${recordFill}
 			const data = ${apiCall};
 			printOutput(data, jsonOutput, ${logFlag}${logOptionsArg});
 		});`;
@@ -817,6 +824,7 @@ import type { Command } from "commander";
 import chalk from "chalk";
 import { CliError } from "${relativeImport("agent", "errors.js")}";
 import { apiGet, apiPost } from "${relativeImport("client.js")}";
+import { defaultAppName } from "${relativeImport("app-name.js")}";
 import { fillFromCurrentRecord } from "${relativeImport("record-fill.js")}";
 import { sanitizeForAgent } from "${relativeImport("redact.js")}";
 ${agentImports}

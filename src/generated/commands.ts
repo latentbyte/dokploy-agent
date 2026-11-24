@@ -5,6 +5,7 @@ import type { Command } from "commander";
 import chalk from "chalk";
 import { CliError } from "../agent/errors.js";
 import { apiGet, apiPost } from "../client.js";
+import { defaultAppName } from "../app-name.js";
 import { fillFromCurrentRecord } from "../record-fill.js";
 import { sanitizeForAgent } from "../redact.js";
 
@@ -368,6 +369,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 
+			defaultAppName(opts);
 			const data = await apiPost("application.create", opts);
 			printOutput(data, jsonOutput, false);
 		});
@@ -1469,6 +1471,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 
+			defaultAppName(opts);
 			const data = await apiPost("compose.create", opts);
 			printOutput(data, jsonOutput, false);
 		});
@@ -3666,6 +3669,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			if (opts["enableNamespaces"] != null) opts["enableNamespaces"] = parseBooleanOption(opts["enableNamespaces"], "enableNamespaces");
+			defaultAppName(opts);
 			const data = await apiPost("libsql.create", opts);
 			printOutput(data, jsonOutput, false);
 		});
@@ -4014,6 +4018,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 
+			defaultAppName(opts);
 			const data = await apiPost("mariadb.create", opts);
 			printOutput(data, jsonOutput, false);
 		});
@@ -4296,6 +4301,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 			if (opts["replicaSets"] != null) opts["replicaSets"] = parseBooleanOption(opts["replicaSets"], "replicaSets");
+			defaultAppName(opts);
 			const data = await apiPost("mongo.create", opts);
 			printOutput(data, jsonOutput, false);
 		});
@@ -4682,6 +4688,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 
+			defaultAppName(opts);
 			const data = await apiPost("mysql.create", opts);
 			printOutput(data, jsonOutput, false);
 		});
@@ -6589,6 +6596,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 
+			defaultAppName(opts);
 			const data = await apiPost("postgres.create", opts);
 			printOutput(data, jsonOutput, false);
 		});
@@ -7145,6 +7153,7 @@ export function registerGeneratedCommands(program: Command) {
 			const jsonOutput = opts.json; delete opts.json;
 
 
+			defaultAppName(opts);
 			const data = await apiPost("redis.create", opts);
 			printOutput(data, jsonOutput, false);
 		});
