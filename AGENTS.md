@@ -8,7 +8,7 @@ Fork of `Dokploy/cli` (origin `latentbyte/dokploy-agent`, public). TypeScript ES
 - `pnpm run dev -- <group> <action>` runs from source via tsx
 - `pnpm run generate` rewrites `src/generated/commands.ts` from `openapi.json` (also runs as `prebuild`)
 - `just test` runs `pretest`, which rebuilds `dist/` in full mode before vitest; `tests/cli.test.ts` spawns `dist/index.js`
-- `just install` builds agent-safe, copies `dist/` to `~/.local/share/dokploy-agent`, writes `~/.local/bin/dokploy-agent` (node_modules is symlinked back to this checkout). Rerun after any change to ship it; verify with `cat ~/.local/share/dokploy-agent/dist/build-info.json` (`mode: agent-safe`, commit)
+- `just install` builds agent-safe, copies `dist/` to `~/.local/share/dokploy-agent`, writes `~/.local/bin/dokploy-agent` (production `node_modules` installed in the install dir from `pnpm-lock.yaml`, independent of this checkout). Rerun after any change to ship it; verify with `cat ~/.local/share/dokploy-agent/dist/build-info.json` (`mode: agent-safe`, commit)
 - `just live-deployment-logs` hits a real Dokploy server; do not run unless asked
 
 ## Layout

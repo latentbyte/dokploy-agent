@@ -23,7 +23,7 @@ just deps
 just install   # -> ~/.local/bin/dokploy-agent
 ```
 
-This installs only `dokploy-agent`, not the unrestricted upstream `dokploy` command. `node_modules` stays linked to the clone, so keep it in place; to update, `git pull` and rerun `just install`.
+This installs only `dokploy-agent`, not the unrestricted upstream `dokploy` command. Production dependencies are installed into the install dir, so it runs without the clone's `node_modules`; to update, `git pull` and rerun `just install`.
 
 ## Configure
 

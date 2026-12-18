@@ -59,7 +59,8 @@ install: build-agent-safe
 	mkdir -p "$install_dir" "$HOME/.local/bin"; \
 	cp -R dist "$install_dir/dist"; \
 	cp package.json "$install_dir/package.json"; \
-	ln -s "$(pwd)/node_modules" "$install_dir/node_modules"; \
+	cp pnpm-lock.yaml "$install_dir/pnpm-lock.yaml"; \
+	(cd "$install_dir" && pnpm install --prod --frozen-lockfile --ignore-scripts); \
 	printf '%s\n' '#!/usr/bin/env bash' 'export DOKPLOY_AGENT_BIN=dokploy-agent' 'exec node "$HOME/.local/share/dokploy-agent/dist/index.js" "$@"' > "$bin_path"; \
 	chmod +x "$bin_path"
 	@echo "installed $HOME/.local/bin/dokploy-agent"
